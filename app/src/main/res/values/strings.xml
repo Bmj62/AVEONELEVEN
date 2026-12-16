@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Aveon Eleven</string>
+    <string name="tagline">Offline 3D Football Career</string>
+    <string name="nav_continue_career">Continue Career</string>
+    <string name="nav_new_career">New Club Career</string>
+    <string name="nav_quick_match">Quick Match</string>
+    <string name="nav_settings">Settings</string>
+    <string name="error_club_name_empty">Please enter a club name.</string>
+    <string name="error_insufficient_coins">Insufficient coins for this transaction.</string>
+</resources>

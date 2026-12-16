@@ -1,0 +1,8 @@
+{
+  "name": "Aveon Eleven",
+  "description": "Offline-first 3D mobile football game with realistic ball physics, 11v11 tactical AI, career mode, club customization, transfer market, and modular stadium upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
