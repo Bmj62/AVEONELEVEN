@@ -2,19 +2,15 @@ name: Build & Publish Aveon Eleven APK
 
 on:
   push:
-    branches:
-      - main
-      - master
-    tags:
-      - "v*"
   pull_request:
-    branches:
-      - main
-      - master
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-apk:
@@ -25,12 +21,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Prepare debug keystore
         run: |
@@ -46,7 +45,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Aveon Eleven APK
-        run: ./gradlew :app:assembleDebug
+        run: ./gradlew :app:assembleDebug --no-daemon
 
       - name: Prepare downloadable APK file
         run: |
